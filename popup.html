@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  :root { color-scheme: dark; }
+  body {
+    width: 280px; margin: 0; padding: 16px;
+    background: #0f0f0f; color: #f1f1f1;
+    font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  h1 { font-size: 14px; margin: 0 0 4px; font-weight: 600; }
+  .sub { font-size: 11px; color: #8a8a8a; margin: 0 0 14px; }
+  .row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 0; border-top: 1px solid #262626;
+  }
+  .row label { cursor: pointer; }
+  .row .hint { display: block; font-size: 11px; color: #777; margin-top: 2px; }
+  /* toggle switch */
+  .sw { position: relative; width: 38px; height: 22px; flex: 0 0 auto; }
+  .sw input { opacity: 0; width: 0; height: 0; }
+  .slider {
+    position: absolute; inset: 0; background: #3a3a3a; border-radius: 999px;
+    transition: .15s;
+  }
+  .slider::before {
+    content: ""; position: absolute; height: 16px; width: 16px; left: 3px; top: 3px;
+    background: #fff; border-radius: 50%; transition: .15s;
+  }
+  input:checked + .slider { background: #ff3d3d; }
+  input:checked + .slider::before { transform: translateX(16px); }
+  .rate { padding: 12px 0 4px; border-top: 1px solid #262626; }
+  .rate .head { display: flex; justify-content: space-between; font-size: 13px; }
+  .rate .val { color: #ff5b5b; font-weight: 600; }
+  input[type=range] { width: 100%; margin: 8px 0 0; accent-color: #ff3d3d; }
+  .foot { margin-top: 12px; font-size: 10px; color: #5e5e5e; line-height: 1.5; }
+</style>
+</head>
+<body>
+  <h1>YT Ad Tools</h1>
+  <p class="sub">Resume &amp; Speed-Up</p>
+
+  <div class="row">
+    <label for="resumeEnabled">Resume + start-time from URL
+      <span class="hint">Remembers your position, supports ?t=90 / 1m30s</span>
+    </label>
+    <span class="sw"><input type="checkbox" id="resumeEnabled"><span class="slider"></span></span>
+  </div>
+
+  <div class="row">
+    <label for="speedupEnabled">Speed up ads
+      <span class="hint">Client-side ads only</span>
+    </label>
+    <span class="sw"><input type="checkbox" id="speedupEnabled"><span class="slider"></span></span>
+  </div>
+
+  <div class="row">
+    <label for="muteAds">Mute during ads</label>
+    <span class="sw"><input type="checkbox" id="muteAds"><span class="slider"></span></span>
+  </div>
+
+  <div class="row">
+    <label for="skipEnabled">Auto-skip ads
+      <span class="hint">Clicks the Skip button as soon as it appears</span>
+    </label>
+    <span class="sw"><input type="checkbox" id="skipEnabled"><span class="slider"></span></span>
+  </div>
+
+  <div class="row">
+    <label for="showToast">Show notifications</label>
+    <span class="sw"><input type="checkbox" id="showToast"><span class="slider"></span></span>
+  </div>
+
+  <div class="rate">
+    <div class="head"><span>Ad speed</span><span class="val"><span id="rateVal">16</span>x</span></div>
+    <input type="range" id="adRate" min="2" max="16" step="1" value="16">
+  </div>
+
+  <p class="foot">Refresh the YouTube page after changing settings for the first time to be sure everything applies.</p>
+
+  <script src="popup.js"></script>
+</body>
+</html>
